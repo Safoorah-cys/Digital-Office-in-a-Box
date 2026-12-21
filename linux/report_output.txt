@@ -1,0 +1,9 @@
+Date: Mon Dec 21 12:42:35 PM EST 2026
+Hostname: kali
+Disk Usage:
+Filesystem      Size Used Avail Use% Mounted on
+/dev/sda1        79G  17G   58G  22% /
+Listing /srv/technova:
+drwxrwx--- 2 root dev   4096 Dec 21 12:40 dev
+drwxr-x--- 2 root guest 4096 Dec 21 12:40 guest
+drwxrwx--- 2 root staff 4096 Dec 21 12:40 staff
