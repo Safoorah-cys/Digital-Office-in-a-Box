@@ -1,0 +1,86 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "import matplotlib.pyplot as plt\n",
+    "\n",
+    "df = pd.read_csv('auth_log.csv')\n",
+    "print('Total records:', len(df))\n",
+    "df.head()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "print(df['result'].value_counts())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "failed = df[df['result'] == 'FAILED']\n",
+    "top5 = failed['source_ip'].value_counts().head(5)\n",
+    "print(top5)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Threshold 5 rakha hai, kyunki normal user 1-2 baar password bhool sakta hai,\n",
+    "# lekin 5 se zyada failed attempts ka matlab brute-force attack hai.\n",
+    "threshold = 5\n",
+    "counts = failed['source_ip'].value_counts()\n",
+    "suspicious = counts[counts >= threshold]\n",
+    "print(suspicious)\n",
+    "suspicious.index.to_series().to_csv('suspicious_ips.txt', index=False, header=False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "top5.plot(kind='bar', color='red')\n",
+    "plt.title('Top 5 IPs by Failed Login Attempts')\n",
+    "plt.xlabel('Source IP')\n",
+    "plt.ylabel('Failed Attempts')\n",
+    "plt.xticks(rotation=45)\n",
+    "plt.tight_layout()\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "with open('block_ips.bat', 'w') as f:\n",
+    "    for ip in suspicious.index:\n",
+    "        f.write(f'netsh advfirewall firewall add rule name=\"Block {ip}\" dir=in action=block remoteip={ip}\\n')\n",
+    "print('block_ips.bat ban gaya!')"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+  "language_info": {"name": "python", "version": "3.10.0"}
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}
