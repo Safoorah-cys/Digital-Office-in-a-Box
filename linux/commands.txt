@@ -1,0 +1,21 @@
+sudo mkdir -p /srv/technova/staff /srv/technova/dev /srv/technova/guest
+ls -R /srv/technova
+sudo groupadd staff
+sudo groupadd dev
+sudo groupadd guest
+sudo useradd -m -G staff staffuser
+sudo useradd -m -G dev devuser
+sudo useradd -m -G guest guestuser
+sudo chown root:staff /srv/technova/staff
+sudo chown root:dev /srv/technova/dev
+sudo chown root:guest /srv/technova/guest
+sudo chmod 770 /srv/technova/staff
+sudo chmod 770 /srv/technova/dev
+sudo chmod 750 /srv/technova/guest
+ls -l /srv/technova
+chmod +x server_report.sh
+./server_report.sh
+./server_report.sh > report_output.txt
+sudo apt install -y nginx
+sudo cp ~/web/index.html /var/www/html/index.html
+curl localhost
