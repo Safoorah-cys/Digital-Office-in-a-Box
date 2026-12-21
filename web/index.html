@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechNova</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -9,29 +10,43 @@
 
 <header>
 <h1>TechNova</h1>
-<p>We Build Smart IT Solutions</p>
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</nav>
+<button onclick="toggleDark()">Dark Mode</button>
 </header>
 
-<section>
+<main>
+<section id="about">
 <h2>About Us</h2>
-<p>TechNova is an IT company with 50 Staff, 25 Developers and 10 Guests. We provide networking, software and security services.</p>
+<p>TechNova provides modern digital office solutions for small businesses.</p>
 </section>
 
-<section>
+<section id="services">
 <h2>Our Services</h2>
-<p>Networking - Website Development - IT Security</p>
-<button onclick="showMessage()">Click Me</button>
-<p id="message"></p>
+<div class="cards">
+<div class="card"><h3>Websites</h3><p>We build simple and fast websites.</p></div>
+<div class="card"><h3>Networking</h3><p>We set up secure office networks.</p></div>
+<div class="card"><h3>Support</h3><p>We provide technical support.</p></div>
+</div>
 </section>
 
-<section>
+<section id="contact">
 <h2>Contact Us</h2>
-<p>Email: info@technova.com</p>
-<p>Phone: 0300-1234567</p>
+<form onsubmit="return validateForm()">
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="email" placeholder="Your Email">
+<textarea id="message" placeholder="Your Message"></textarea>
+<button type="submit">Send</button>
+<p id="result"></p>
+</form>
 </section>
+</main>
 
 <footer>
-<p>TechNova 2026</p>
+<p>&copy; <span id="year"></span> TechNova. All rights reserved.</p>
 </footer>
 
 <script src="script.js"></script>
