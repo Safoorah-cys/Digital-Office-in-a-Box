@@ -35,7 +35,7 @@
 - **Module 6 (security):** Open `security/evidence.md` for the
   security checklist and results. Run `python/block_ips.bat`
   as Administrator to apply the firewall block rules.
-- **Module 7 (report):** Open `report/report.pdf` to read the
+- **Module 7 (report):** Open `report/Digital_Office_in_a_box__report.pdf` to read the
   final report. The LaTeX source is `report/report.tex`.
 
 ## Screenshots
